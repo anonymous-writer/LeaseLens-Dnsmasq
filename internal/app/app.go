@@ -40,6 +40,7 @@ func Run(assets fs.FS, nativeBuild bool) {
 		}
 	}
 	SetLogLevel(logLevel)
+	configureOUIDatabasePath(cfg.OUIDatabasePath)
 	if strings.TrimSpace(cfg.DHCPEventAction) != "" {
 		LogDebugf("DHCP event mode entered action=%q mac=%q ip=%q hostname=%q",
 			cfg.DHCPEventAction, cfg.DHCPEventMAC, cfg.DHCPEventIP, cfg.DHCPEventHostname)
