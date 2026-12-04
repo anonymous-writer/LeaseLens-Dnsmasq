@@ -336,6 +336,28 @@ matching API action. These endpoints do not provide authentication; keep
 the application on a trusted network and do not expose it directly to
 the public internet.
 
+## Updating the local IEEE MAC vendor database (native install)
+
+For native installations, you can maintain a current local database as the normal service user (for example `pi`). The helper script downloads the official IEEE MA-L, MA-M and MA-S CSV listings and combines them into one LeaseLens-compatible TXT file:
+
+```bash
+mkdir -p ~/bin
+cp scripts/update-ieee-oui.sh ~/bin/
+chmod +x ~/bin/update-ieee-oui.sh
+~/bin/update-ieee-oui.sh
+```
+
+By default, the database is written to `~/.local/share/leaselens/ieee/oui.txt`. Configure the native systemd service to use this exact file by adding an override:
+
+```ini
+[Service]
+Environment="OUI_DATABASE_FILE=/home/pi/.local/share/leaselens/ieee/oui.txt"
+```
+
+Open the override with `sudo systemctl edit leaselens-dnsmasq.service`, save it, then run `sudo systemctl daemon-reload` and `sudo systemctl restart leaselens-dnsmasq.service`. Adjust the unit name and home directory if your installation differs. Run the updater manually as `pi`, without `sudo`. It validates all three downloads and the resulting record count before replacing the previous file. The database includes MA-L, MA-M and MA-S; lookup prefers the most specific prefix.
+
+Only after LeaseLens is configured to use the new file and the service successfully loads it should you consider removing Debian's `ieee-data` package. Other software on the host may also use that package.
+
 ## Configuration
 
   ---------------------------------------------------------------------------------------------------------
