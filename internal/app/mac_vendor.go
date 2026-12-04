@@ -15,7 +15,7 @@ import (
 var (
 	ouiOnce sync.Once
 	ouiMap  map[string]string
-	ouiLine = regexp.MustCompile(`(?i)^([0-9a-f]{6}|[0-9a-f]{2}[:-][0-9a-f]{2}[:-][0-9a-f]{2})\s+(?:\(hex\)\s+)?(.+?)\s*$`)
+	ouiLine = regexp.MustCompile(`(?i)^([0-9a-f]{6}|[0-9a-f]{7}|[0-9a-f]{9}|[0-9a-f]{2}[:-][0-9a-f]{2}[:-][0-9a-f]{2})\s+(?:\(hex\)\s+)?(.+?)\s*$`)
 )
 
 func macVendor(mac string) (vendor string, private bool) {
@@ -29,8 +29,16 @@ func macVendor(mac string) (vendor string, private bool) {
 	if value, err := parseHexByte(firstByte); err == nil && value&0x02 != 0 {
 		return "", true
 	}
-	prefix := strings.ReplaceAll(mac, ":", "")[:6]
-	return loadOUIDatabase()[prefix], false
+	hexMAC := strings.ReplaceAll(mac, ":", "")
+	database := loadOUIDatabase()
+	// IEEE MA-S (36-bit) and MA-M (28-bit) assignments are more specific
+	// than the traditional MA-L/OUI (24-bit) assignment.
+	for _, length := range []int{9, 7, 6} {
+		if vendor := database[hexMAC[:length]]; vendor != "" {
+			return vendor, false
+		}
+	}
+	return "", false
 }
 
 func parseHexByte(value string) (byte, error) {
@@ -73,7 +81,7 @@ func loadOUIDatabase() map[string]string {
 			LogInfof("loaded MAC vendor database path=%s entries=%d", filepath.Clean(candidate), len(entries))
 			return
 		}
-		LogWarnf("MAC vendor database not found; install ieee-data or set OUI_DATABASE_FILE")
+		LogWarnf("MAC vendor database not found; set OUI_DATABASE_FILE to a local IEEE MA-L/MA-M/MA-S database")
 	})
 	return ouiMap
 }
