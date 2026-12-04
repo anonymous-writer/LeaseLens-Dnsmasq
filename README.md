@@ -434,7 +434,8 @@ Only after LeaseLens is configured to use the new file and the service successfu
 
 For native installs, manufacturer lookup uses an installed local OUI
 database when available (for example, Debian/Raspberry Pi OS package
-`ieee-data`). Set `OUI_DATABASE_FILE` to override its path. Docker
+`ieee-data`). Set `oui_database_file` in the YAML config or
+`OUI_DATABASE_FILE` to select a custom local IEEE MA-L/MA-M/MA-S text file. Docker
 images include a local IEEE OUI database. If no database is found,
 leases still load and the manufacturer column shows
 "Unknown".`\n`{=tex}`\nFor `{=tex}native builds, the system label is
@@ -447,10 +448,13 @@ flat YAML-style configuration file. Example:
 path of your choice and launch the binary with
 `--config /path/to/config.yaml` (the supplied systemd unit should point
 to the same path). `CONFIG_FILE` can also specify the file path.
-Supported keys are `host`, `port`, `leases_file`, `hosts_file`,
-`known_macs_file`, `ui_settings_file`, `dhcp_events_file`,
-`dhcp_interface`, `log_level`, `app_version`, `release_date`,
-`repo_url`, and `system_name`. The dashboard language and
+Supported keys include `host`, `port`, `leases_file`, `hosts_file`,
+`known_macs_file`, `oui_database_file`, `ui_settings_file`,
+`dhcp_events_file`, `dhcp_interface`, `log_level`, `app_version`,
+`release_date`, `repo_url`, and `system_name`. The OUI database path can
+be set in YAML with `oui_database_file`, through `OUI_DATABASE_FILE`,
+or with `--oui-database-file`. Configuration-file values override
+environment variables; command-line flags have the highest precedence. The dashboard language and
 visible-control preferences are stored in `ui_settings_file` (default
 `/data/ui-settings.json`); `UI_SETTINGS_FILE` can override that path for
 Docker/Podman deployments.

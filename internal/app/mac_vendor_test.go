@@ -48,4 +48,3 @@ func TestMacVendorRejectsInvalidMAC(t *testing.T) {
 		t.Fatalf("macVendor() = (%q, %v), want empty vendor and private=false", vendor, private)
 	}
 }
-

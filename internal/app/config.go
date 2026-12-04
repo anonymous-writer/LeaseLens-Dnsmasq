@@ -69,6 +69,7 @@ type Config struct {
 	LeasePath               string
 	HostsPath               string
 	KnownMACsPath           string
+	OUIDatabasePath         string
 	UISettingsPath          string
 	DHCPEventsPath          string
 	DHCPScriptPath          string
@@ -114,6 +115,7 @@ func loadConfig() Config {
 		LeasePath:               getenv("DNSMASQ_LEASES_FILE", "/var/lib/dnsmasq/dnsmasq.leases"),
 		HostsPath:               getenv("DNSMASQ_HOSTS_FILE", "/var/lib/dnsmasq/dnsmasq.dhcphosts"),
 		KnownMACsPath:           getenv("KNOWN_MACS_FILE", "/data/known-macs.json"),
+		OUIDatabasePath:         getenv("OUI_DATABASE_FILE", ""),
 		UISettingsPath:          getenv("UI_SETTINGS_FILE", "/data/ui-settings.json"),
 		DHCPEventsPath:          getenv("DNSMASQ_EVENTS_FILE", ""),
 		DHCPScriptPath:          getenv("DNSMASQ_DHCP_SCRIPT", "/usr/local/sbin/dnsmasq-ntfy-dhcp-ipv4.sh"),
@@ -191,6 +193,7 @@ func loadConfigFromArgs(args []string) (Config, string, error) {
 	flags.StringVar(&cfg.LeasePath, "leases-file", cfg.LeasePath, "Path to dnsmasq lease file (environment: DNSMASQ_LEASES_FILE)")
 	flags.StringVar(&cfg.HostsPath, "hosts-file", cfg.HostsPath, "Path to optional dnsmasq DHCP hosts file (environment: DNSMASQ_HOSTS_FILE)")
 	flags.StringVar(&cfg.KnownMACsPath, "known-macs-file", cfg.KnownMACsPath, "Path to persistent remembered-MAC JSON file (environment: KNOWN_MACS_FILE)")
+	flags.StringVar(&cfg.OUIDatabasePath, "oui-database-file", cfg.OUIDatabasePath, "Path to local IEEE OUI database (environment: OUI_DATABASE_FILE)")
 	flags.StringVar(&cfg.UISettingsPath, "ui-settings-file", cfg.UISettingsPath, "Path to persistent UI settings JSON file (environment: UI_SETTINGS_FILE)")
 	flags.StringVar(&cfg.DHCPInterface, "dhcp-interface", cfg.DHCPInterface, "Interface used by dhcp_release for native IPv4 lease release (environment: DNSMASQ_INTERFACE)")
 	flags.StringVar(&logLevel, "log-level", logLevel, "Log level: DEBUG, INFO, WARN, or ERROR (environment: LOG_LEVEL)")
@@ -295,6 +298,8 @@ func applyConfigFile(path string, cfg *Config, logLevel *string) error {
 			cfg.LeasePath = value
 		case "hosts_file", "hosts-file":
 			cfg.HostsPath = value
+		case "oui_database_file", "oui-database-file", "oiu_database_file", "oiu-database-file":
+			cfg.OUIDatabasePath = value
 		case "known_macs_file", "known-macs-file":
 			cfg.KnownMACsPath = value
 			knownPathSet = true

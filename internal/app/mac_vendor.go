@@ -15,6 +15,7 @@ import (
 var (
 	ouiOnce sync.Once
 	ouiMap  map[string]string
+	ouiPath string
 	ouiLine = regexp.MustCompile(`(?i)^([0-9a-f]{6}|[0-9a-f]{7}|[0-9a-f]{9}|[0-9a-f]{2}[:-][0-9a-f]{2}[:-][0-9a-f]{2})\s+(?:\(hex\)\s+)?(.+?)\s*$`)
 )
 
@@ -57,11 +58,17 @@ func parseHexByte(value string) (byte, error) {
 	return parsed, nil
 }
 
+// configureOUIDatabasePath sets the path resolved from runtime configuration.
+// It must be called during startup before the first MAC vendor lookup.
+func configureOUIDatabasePath(path string) {
+	ouiPath = strings.TrimSpace(path)
+}
+
 func loadOUIDatabase() map[string]string {
 	ouiOnce.Do(func() {
 		ouiMap = make(map[string]string)
 		candidates := []string{}
-		if configured := strings.TrimSpace(os.Getenv("OUI_DATABASE_FILE")); configured != "" {
+		if configured := strings.TrimSpace(ouiPath); configured != "" {
 			candidates = append(candidates, configured)
 		}
 		candidates = append(candidates,
