@@ -16,7 +16,7 @@ COPY static/ ./static/
 RUN go mod tidy && \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /leaselens-dnsmasq .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN addgroup -S app && adduser -S -G app app
 WORKDIR /app
 
