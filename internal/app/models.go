@@ -13,6 +13,7 @@ type LeaseEntry struct {
 	LeaseExpiry      int64  `json:"leaseExpiry"`
 	MACAddress       string `json:"macAddress"`
 	Vendor           string `json:"vendor,omitempty"`
+	VendorOverride   bool   `json:"vendorOverride,omitempty"`
 	PrivateMAC       bool   `json:"privateMAC,omitempty"`
 	ClientID         string `json:"-"`              // IPv4 DHCP client ID, retained internally for dhcp_release.
 	IAID             string `json:"iaid,omitempty"` // DHCPv6 Identity Association Identifier
