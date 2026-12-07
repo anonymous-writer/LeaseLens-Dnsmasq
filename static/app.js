@@ -247,6 +247,9 @@ function statusDescription(statusValue) {
 
 function displayVendor(lease) {
   if (!validMac(lease.macAddress)) return '';
+  // A manually assigned manufacturer always takes precedence, including
+  // locally administered/randomized MAC addresses.
+  if (lease.vendorOverride && lease.vendor) return lease.vendor;
   if (lease.privateMAC) return t('privateMACAddress');
   return lease.vendor || t('vendorUnknown');
 }
@@ -399,10 +402,10 @@ function render() {
         } else {
           cell.append(document.createTextNode(value ?? ''));
         }
-        if (index === 2 && lease.privateMAC) {
+        if (index === 2 && lease.privateMAC && !lease.vendorOverride) {
           cell.className = 'vendor-private';
           cell.title = t('privateMACAddressTitle');
-        } else if (index === 2 && !lease.vendor && validMac(lease.macAddress)) {
+        } else if (index === 2 && !lease.vendor && !lease.vendorOverride && validMac(lease.macAddress)) {
           cell.className = 'vendor-unknown';
           cell.title = t('vendorUnknownTitle');
         }
