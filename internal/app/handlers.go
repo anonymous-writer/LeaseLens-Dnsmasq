@@ -26,6 +26,7 @@ func newHTTPHandler(cfg Config, db *sql.DB, known *KnownMACs, tmpl *template.Tem
 	mux.HandleFunc("/", homeHandler(cfg, tmpl, dnsmasqVersion, enableLeaseRelease))
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFS))))
 	mux.HandleFunc("/known-macs", knownMACsHandler(cfg, known))
+	mux.HandleFunc("/device-vendor", deviceVendorHandler(db))
 	mux.HandleFunc("/leases", leasesHandler(cfg, db, known))
 	mux.HandleFunc("/dhcp-events", dhcpEventsHandler(db))
 	mux.Handle("/ui-settings", newUISettingsStore(db).handler())
@@ -238,6 +239,18 @@ func leasesHandler(cfg Config, db *sql.DB, known *KnownMACs) http.HandlerFunc {
 			_, _ = w.Write([]byte(`{"error":"leases file unavailable"}`))
 			return
 		}
+		overrides, err := loadDeviceVendorOverrides(db)
+		if err != nil {
+			LogErrorf("cannot load manufacturer overrides: %v", err)
+			http.Error(w, "manufacturer data unavailable", http.StatusServiceUnavailable)
+			return
+		}
+		for i := range leases {
+			if override := overrides[strings.ToUpper(strings.TrimSpace(leases[i].MACAddress))]; override != "" {
+				leases[i].Vendor = override
+				leases[i].VendorOverride = true
+			}
+		}
 		groups := readReservationGroups(cfg.HostsPath)
 		for i := range leases {
 			mac := strings.ToUpper(strings.TrimSpace(leases[i].MACAddress))
@@ -400,4 +413,69 @@ func dhcpEventsHandler(db *sql.DB) http.HandlerFunc {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{"events": result})
 	}
+}
+
+// deviceVendorHandler persists a user-defined manufacturer override per MAC address.
+// POST with a vendor name saves/updates; DELETE restores automatic IEEE lookup.
+func deviceVendorHandler(db *sql.DB) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		mac := strings.ToUpper(strings.TrimSpace(r.URL.Query().Get("mac")))
+		if r.Method == http.MethodPost {
+			var body struct {
+				MAC    string `json:"mac"`
+				Vendor string `json:"vendor"`
+			}
+			if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096)).Decode(&body); err != nil {
+				http.Error(w, "invalid request", http.StatusBadRequest)
+				return
+			}
+			mac = strings.ToUpper(strings.TrimSpace(body.MAC))
+			vendor := strings.TrimSpace(body.Vendor)
+			if !macRE.MatchString(mac) || vendor == "" || len(vendor) > 120 {
+				http.Error(w, "valid MAC address and manufacturer name (1-120 characters) are required", http.StatusBadRequest)
+				return
+			}
+			_, err := db.Exec(adaptSQL(`INSERT INTO device_vendor_overrides(mac,vendor_name,updated_at) VALUES(?,?,CURRENT_TIMESTAMP) ON CONFLICT(mac) DO UPDATE SET vendor_name=EXCLUDED.vendor_name, updated_at=CURRENT_TIMESTAMP`), mac, vendor)
+			if err != nil {
+				LogErrorf("cannot save manufacturer override mac=%s: %v", mac, err)
+				http.Error(w, "cannot save manufacturer", http.StatusInternalServerError)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"ok":true}`))
+			return
+		}
+		if r.Method == http.MethodDelete {
+			if !macRE.MatchString(mac) {
+				http.Error(w, "valid MAC address is required", http.StatusBadRequest)
+				return
+			}
+			if _, err := db.Exec(adaptSQL(`DELETE FROM device_vendor_overrides WHERE mac=?`), mac); err != nil {
+				LogErrorf("cannot reset manufacturer override mac=%s: %v", mac, err)
+				http.Error(w, "cannot reset manufacturer", http.StatusInternalServerError)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write([]byte(`{"ok":true}`))
+			return
+		}
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+	}
+}
+
+func loadDeviceVendorOverrides(db *sql.DB) (map[string]string, error) {
+	rows, err := db.Query(`SELECT mac, vendor_name FROM device_vendor_overrides`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	result := make(map[string]string)
+	for rows.Next() {
+		var mac, vendor string
+		if err := rows.Scan(&mac, &vendor); err != nil {
+			return nil, err
+		}
+		result[strings.ToUpper(strings.TrimSpace(mac))] = vendor
+	}
+	return result, rows.Err()
 }
