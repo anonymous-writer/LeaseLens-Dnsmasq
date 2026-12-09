@@ -79,6 +79,7 @@ hosts_file: "/tmp/config.hosts"
 known_macs_file: "/tmp/known-macs.json"
 ui_settings_file: "/tmp/ui-settings.json"
 dhcp_interface: "eth1"
+oui_database_file: "/tmp/custom/oui.txt"
 log_level: "DEBUG"
 `
 	if err := os.WriteFile(configPath, []byte(content), 0600); err != nil {
@@ -97,6 +98,9 @@ log_level: "DEBUG"
 	}
 	if cfg.DHCPInterface != "eth1" {
 		t.Fatalf("DHCPInterface from config = %q, want eth1", cfg.DHCPInterface)
+	}
+	if cfg.OUIDatabasePath != "/tmp/custom/oui.txt" {
+		t.Fatalf("OUIDatabasePath from config = %q, want /tmp/custom/oui.txt", cfg.OUIDatabasePath)
 	}
 	if cfg.UISettingsPath != "/tmp/ui-settings.json" {
 		t.Fatalf("UISettingsPath from config = %q, want /tmp/ui-settings.json", cfg.UISettingsPath)
@@ -158,5 +162,20 @@ leases_file: "/var/lib/dnsmasq/dnsmasq.leases"
 	}
 	if cfg.DHCPEventsPath != "/srv/leaselens/data/dhcp-events.log" {
 		t.Fatalf("DHCPEventsPath = %q", cfg.DHCPEventsPath)
+	}
+}
+
+func TestLoadConfigAcceptsOiuDatabaseFileTypoForCompatibility(t *testing.T) {
+	t.Setenv("CONFIG_FILE", "")
+	configPath := t.TempDir() + "/config.yaml"
+	if err := os.WriteFile(configPath, []byte("oiu_database_file: /tmp/legacy/oui.txt\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	cfg, _, err := loadConfigFromArgs([]string{"--config", configPath})
+	if err != nil {
+		t.Fatalf("loadConfigFromArgs returned an error: %v", err)
+	}
+	if cfg.OUIDatabasePath != "/tmp/legacy/oui.txt" {
+		t.Fatalf("OUIDatabasePath = %q", cfg.OUIDatabasePath)
 	}
 }

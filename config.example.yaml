@@ -17,6 +17,10 @@ https_secure: false
 host: "0.0.0.0"
 port: "3008"
 
+# Optional local IEEE MAC manufacturer database (MA-L, MA-M and MA-S).
+# Environment variable OUI_DATABASE_FILE and this config key are both supported.
+# oui_database_file: "/home/pi/.local/share/leaselens/ieee/oui.txt"
+
 # dnsmasq input files — adjust these paths to your system.
 # Common Debian/Raspberry Pi OS lease path:
 leases_file: "/var/lib/misc/dnsmasq.leases"

@@ -336,6 +336,28 @@ matching API action. These endpoints do not provide authentication; keep
 the application on a trusted network and do not expose it directly to
 the public internet.
 
+## Updating the local IEEE MAC vendor database (native install)
+
+For native installations, you can maintain a current local database as the normal service user (for example `pi`). The helper script downloads the official IEEE MA-L, MA-M and MA-S CSV listings and combines them into one LeaseLens-compatible TXT file:
+
+```bash
+mkdir -p ~/bin
+cp scripts/update-ieee-oui.sh ~/bin/
+chmod +x ~/bin/update-ieee-oui.sh
+~/bin/update-ieee-oui.sh
+```
+
+By default, the database is written to `~/.local/share/leaselens/ieee/oui.txt`. Configure the native systemd service to use this exact file by adding an override:
+
+```ini
+[Service]
+Environment="OUI_DATABASE_FILE=/home/pi/.local/share/leaselens/ieee/oui.txt"
+```
+
+Open the override with `sudo systemctl edit leaselens-dnsmasq.service`, save it, then run `sudo systemctl daemon-reload` and `sudo systemctl restart leaselens-dnsmasq.service`. Adjust the unit name and home directory if your installation differs. Run the updater manually as `pi`, without `sudo`. It validates all three downloads and the resulting record count before replacing the previous file. The database includes MA-L, MA-M and MA-S; lookup prefers the most specific prefix.
+
+Only after LeaseLens is configured to use the new file and the service successfully loads it should you consider removing Debian's `ieee-data` package. Other software on the host may also use that package.
+
 ## Configuration
 
   ---------------------------------------------------------------------------------------------------------
@@ -412,7 +434,8 @@ the public internet.
 
 For native installs, manufacturer lookup uses an installed local OUI
 database when available (for example, Debian/Raspberry Pi OS package
-`ieee-data`). Set `OUI_DATABASE_FILE` to override its path. Docker
+`ieee-data`). Set `oui_database_file` in the YAML config or
+`OUI_DATABASE_FILE` to select a custom local IEEE MA-L/MA-M/MA-S text file. Docker
 images include a local IEEE OUI database. If no database is found,
 leases still load and the manufacturer column shows
 "Unknown".`\n`{=tex}`\nFor `{=tex}native builds, the system label is
@@ -425,10 +448,13 @@ flat YAML-style configuration file. Example:
 path of your choice and launch the binary with
 `--config /path/to/config.yaml` (the supplied systemd unit should point
 to the same path). `CONFIG_FILE` can also specify the file path.
-Supported keys are `host`, `port`, `leases_file`, `hosts_file`,
-`known_macs_file`, `ui_settings_file`, `dhcp_events_file`,
-`dhcp_interface`, `log_level`, `app_version`, `release_date`,
-`repo_url`, and `system_name`. The dashboard language and
+Supported keys include `host`, `port`, `leases_file`, `hosts_file`,
+`known_macs_file`, `oui_database_file`, `ui_settings_file`,
+`dhcp_events_file`, `dhcp_interface`, `log_level`, `app_version`,
+`release_date`, `repo_url`, and `system_name`. The OUI database path can
+be set in YAML with `oui_database_file`, through `OUI_DATABASE_FILE`,
+or with `--oui-database-file`. Configuration-file values override
+environment variables; command-line flags have the highest precedence. The dashboard language and
 visible-control preferences are stored in `ui_settings_file` (default
 `/data/ui-settings.json`); `UI_SETTINGS_FILE` can override that path for
 Docker/Podman deployments.
