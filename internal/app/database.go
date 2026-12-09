@@ -128,6 +128,7 @@ func openConfiguredDatabase(dbType, path, pgHost, pgPort, pgName, pgUser, pgPass
 			`CREATE TABLE IF NOT EXISTS dhcp_events (id INTEGER PRIMARY KEY AUTOINCREMENT, event_key TEXT NOT NULL UNIQUE, event_time TEXT NOT NULL, action TEXT NOT NULL, ip_address TEXT NOT NULL DEFAULT '', mac TEXT NOT NULL COLLATE NOCASE, hostname TEXT NOT NULL DEFAULT '', imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
 			`CREATE INDEX IF NOT EXISTS idx_dhcp_events_mac_time ON dhcp_events(mac, event_time)`,
 			`CREATE TABLE IF NOT EXISTS app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
+			`CREATE TABLE IF NOT EXISTS device_vendor_overrides (mac TEXT PRIMARY KEY COLLATE NOCASE, vendor_name TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
 		}
 	} else {
 		schema = []string{
@@ -136,6 +137,7 @@ func openConfiguredDatabase(dbType, path, pgHost, pgPort, pgName, pgUser, pgPass
 			`CREATE TABLE IF NOT EXISTS dhcp_events (id BIGSERIAL PRIMARY KEY, event_key TEXT NOT NULL UNIQUE, event_time TIMESTAMPTZ NOT NULL, action TEXT NOT NULL, ip_address TEXT NOT NULL DEFAULT '', mac TEXT NOT NULL, hostname TEXT NOT NULL DEFAULT '', imported_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
 			`CREATE INDEX IF NOT EXISTS idx_dhcp_events_mac_time ON dhcp_events(mac, event_time)`,
 			`CREATE TABLE IF NOT EXISTS app_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)`,
+			`CREATE TABLE IF NOT EXISTS device_vendor_overrides (mac TEXT PRIMARY KEY, vendor_name TEXT NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP)`,
 		}
 	}
 	for i, q := range schema {

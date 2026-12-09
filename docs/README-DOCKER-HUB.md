@@ -412,7 +412,8 @@ the public internet.
 
 For native installs, manufacturer lookup uses an installed local OUI
 database when available (for example, Debian/Raspberry Pi OS package
-`ieee-data`). Set `OUI_DATABASE_FILE` to override its path. Docker
+`ieee-data`). Set `oui_database_file` in the YAML config or
+`OUI_DATABASE_FILE` to select a custom local IEEE MA-L/MA-M/MA-S text file. Docker
 images include a local IEEE OUI database. If no database is found,
 leases still load and the manufacturer column shows
 "Unknown".`\n`{=tex}`\nFor `{=tex}native builds, the system label is

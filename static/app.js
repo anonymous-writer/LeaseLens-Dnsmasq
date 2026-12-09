@@ -247,6 +247,9 @@ function statusDescription(statusValue) {
 
 function displayVendor(lease) {
   if (!validMac(lease.macAddress)) return '';
+  // A manually assigned manufacturer always takes precedence, including
+  // locally administered/randomized MAC addresses.
+  if (lease.vendorOverride && lease.vendor) return lease.vendor;
   if (lease.privateMAC) return t('privateMACAddress');
   return lease.vendor || t('vendorUnknown');
 }
@@ -399,10 +402,10 @@ function render() {
         } else {
           cell.append(document.createTextNode(value ?? ''));
         }
-        if (index === 2 && lease.privateMAC) {
+        if (index === 2 && lease.privateMAC && !lease.vendorOverride) {
           cell.className = 'vendor-private';
           cell.title = t('privateMACAddressTitle');
-        } else if (index === 2 && !lease.vendor && validMac(lease.macAddress)) {
+        } else if (index === 2 && !lease.vendor && !lease.vendorOverride && validMac(lease.macAddress)) {
           cell.className = 'vendor-unknown';
           cell.title = t('vendorUnknownTitle');
         }
@@ -640,6 +643,27 @@ function showDetails(lease) {
     content.append(box);
   }
 
+  // Manufacturer override is stored per MAC address in the configured SQL database.
+  if (validMac(lease.macAddress)) {
+    const vendorBox = [...content.children].find(box => box.querySelector('.detail-label')?.textContent === t('vendor'));
+    if (vendorBox) {
+      const editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.className = 'copy-button';
+      editButton.textContent = t('editVendor');
+      editButton.addEventListener('click', () => editDeviceVendor(lease));
+      vendorBox.append(editButton);
+      if (lease.vendorOverride) {
+        const resetButton = document.createElement('button');
+        resetButton.type = 'button';
+        resetButton.className = 'copy-button';
+        resetButton.textContent = t('resetVendor');
+        resetButton.addEventListener('click', () => resetDeviceVendor(lease));
+        vendorBox.append(resetButton);
+      }
+    }
+  }
+
   if (validMac(lease.macAddress)) {
     const action = document.createElement('div');
     action.className = 'detail-item new-device-action';
@@ -671,6 +695,40 @@ function showDetails(lease) {
   }
 
   if (!dialog.open) dialog.showModal();
+}
+
+async function editDeviceVendor(lease) {
+  const current = lease.vendorOverride ? lease.vendor : '';
+  const vendor = prompt(t('editVendorPrompt'), current);
+  if (vendor === null) return;
+  const cleaned = vendor.trim();
+  if (!cleaned || cleaned.length > 120) {
+    alert(t('invalidVendor'));
+    return;
+  }
+  try {
+    const response = await fetch('/device-vendor', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mac: lease.macAddress, vendor: cleaned })
+    });
+    if (!response.ok) throw new Error((await response.text()).trim());
+    await load();
+    refreshOpenDetails(lease.macAddress);
+  } catch (error) {
+    alert(t('vendorSaveFailed', { error: error.message }));
+  }
+}
+
+async function resetDeviceVendor(lease) {
+  if (!confirm(t('confirmResetVendor'))) return;
+  try {
+    const response = await fetch(`/device-vendor?mac=${encodeURIComponent(lease.macAddress)}`, { method: 'DELETE' });
+    if (!response.ok) throw new Error((await response.text()).trim());
+    await load();
+    refreshOpenDetails(lease.macAddress);
+  } catch (error) {
+    alert(t('vendorResetFailed', { error: error.message }));
+  }
 }
 
 function netIPv4(value) {
@@ -834,6 +892,7 @@ async function load() {
     lastSuccessfulRefresh = new Date();
     lastLoadError = null;
     render();
+    refreshOpenDetails(document.querySelector('#device-details').dataset.mac || '');
   } catch (error) {
     lastLoadError = error.message || String(error);
     // Keep the last successful lease list visible and show the refresh error separately.
