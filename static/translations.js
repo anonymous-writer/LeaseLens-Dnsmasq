@@ -193,6 +193,67 @@
       couldNotMarkAllIPv4Reservations: 'No se pudieron marcar como conocidas las reservas IPv4 configuradas: {error}',
       httpError: 'HTTP {status}',
       sortAscending: 'ascendente', sortDescending: 'descendente'
+    },
+    ru: {
+      group: 'Группа', dhcpEventsTitle: 'Журнал событий DHCP (последние 100)', dhcpEventsTime: 'Время', dhcpEventsAction: 'Действие', dhcpEventsIP: 'IP', dhcpEventsMAC: 'MAC', dhcpEventsHostname: 'Имя хоста', dhcpEventsLoading: 'Загрузка событий…', dhcpEventsLoaded: 'Загружено событий: {count}.', dhcpEventsFailed: 'Не удалось загрузить события: {error}', language: 'Язык', selectLanguage: 'Выбрать язык',
+      brandSubtitle: 'Панель управления сетью Dnsmasq', brandDescription: 'Аренды DHCP · Обнаружение устройств · Производители · Статус сети', systemTime: 'Системное время', systemLabel: 'Система', systemDescription: 'Go · Веб-панель', dnsmasqRunning: '● Работает', dnsmasqVersion: 'Версия {version}', dnsmasqMonitoring: 'Статус отслеживается',
+      summaryTotal: 'Всего аренд', summaryOnline: 'В сети · веб доступен', summaryPing: 'Доступен по Ping', summaryExpiring: 'Истекает в течение 24 часов', summaryOffline: 'Нет ответа',
+      searchPlaceholder: 'Фильтр аренд…', ipFilterTitle: 'Фильтр IPv4/IPv6',
+      allIPs: 'Все IP', ipv4: 'IPv4', ipv6: 'IPv6',
+      reservationFilterTitle: 'Фильтр резервирований DHCP', allLeases: 'Все аренды',
+      allGroups: 'Все группы', statusFilterTitle: 'Фильтр по статусу устройства', allStatuses: 'Все статусы', selectedCount: 'Выбрано: {count}',
+      webOnlineFilter: 'HTTP/HTTPS отвечает', pingOnlyFilter: 'Ping отвечает, нет веб-интерфейса', noResponseFilter: 'Нет ответа на ping или веб',
+      reservations: 'Резервирования', dynamicOnly: 'Только динамические',
+      refresh: 'Обновить', refreshing: 'Обновление…', loadingLeases: 'Проверка аренд DHCP…',
+      lastUpdated: 'Последнее успешное обновление: {time}', refreshFailedKeepingData: 'Ошибка обновления: {error}. Отображаются ранее загруженные данные.',
+      invalidLeaseResponse: 'Сервер вернул некорректный список аренд.', copyDeviceDetails: 'Копировать сведения об устройстве',
+      markReservationsKnown: 'Запомнить резервирования',
+      markReservationsKnownTitle: 'Отметить обнаруженные резервирования DHCP как известные',
+      markAllIPv4Reservations: 'Запомнить все IPv4-резервирования',
+      markAllIPv4ReservationsTitle: 'Отметить все настроенные IPv4-резервирования как известные, включая устройства офлайн',
+      resetRemembered: 'Сбросить запомненные', resetRememberedTitle: 'Забыть все запомненные устройства',
+      toggleTheme: 'Переключить тему', status: 'Статус', ipAddress: 'IP-адрес',
+      macAddress: 'MAC-адрес', vendor: 'Производитель', editVendor: 'Изменить', resetVendor: 'Автоопределение', editVendorPrompt: 'Введите название производителя:', invalidVendor: 'Введите название производителя (максимум 120 символов).', confirmResetVendor: 'Удалить вручную заданного производителя и вернуться к автоматическому определению по IEEE?', vendorSaveFailed: 'Не удалось сохранить производителя: {error}', vendorResetFailed: 'Не удалось сбросить производителя: {error}', vendorUnknown: 'Неизвестно', vendorUnknownTitle: 'Нет совпадений по OUI в локальной базе данных', privateMACAddress: 'Частный / случайный MAC', privateMACAddressTitle: 'Локально администрируемый MAC-адрес; невозможно точно определить производителя', iaid: 'IAID', duid: 'DUID', name: 'Имя', dhcpReservation: 'Резервирование DHCP',
+      leaseEndsOn: 'Аренда истекает', dhcpEventLastLogin: 'Последнее событие DHCP', lastDHCPEventAge: '{age} назад', dhcpEventAdd: 'add', dhcpEventOld: 'old', dhcpEventDel: 'del', loading: 'Загрузка…', close: 'Закрыть',
+      deviceDetails: 'Сведения об устройстве', released: 'освобождена', yes: 'Да', no: 'Нет',
+      never: 'Никогда', expired: 'Истекла',
+      inDaysHours: 'Через {days} д {hours} ч', inHoursMinutes: 'Через {hours} ч {minutes} мин',
+      inMinutes: 'Через {minutes} мин', inSeconds: 'Через {seconds} сек', newBadge: 'НОВОЕ',
+      httpHttpsReachable: 'HTTP/HTTPS доступен', pingReachableNoHTTP: 'Ping доступен, нет HTTP/HTTPS',
+      noResponse: 'Нет ответа на ping или HTTP/HTTPS', statusUnknown: 'Статус неизвестен',
+      httpHttpsGreen: 'HTTP/HTTPS доступен (зелёный)', pingYellow: 'Ping доступен, нет HTTP/HTTPS (жёлтый)',
+      noResponseRed: 'Нет ответа на ping или HTTP/HTTPS (красный)', statusShortOnline: 'Онлайн', statusShortPing: 'Ping OK', statusShortOffline: 'Офлайн', unknown: 'Неизвестно',
+      hostname: 'Имя хоста', ipAddressV4V6: 'Адрес IPv4 / IPv6', webInterface: 'Веб-интерфейс',
+      hostnameURL: 'URL имени хоста', notAvailable: 'Недоступно', notDetected: 'Не обнаружено',
+      copy: 'Копировать', copied: 'Скопировано', copyFailed: 'Ошибка копирования', copyValueTitle: 'Копировать {field}',
+      newDevice: 'Новое устройство', rememberedDevice: 'Запомненное устройство',
+      markAsKnown: 'Отметить как известное', markAsNew: 'Отметить как новое', saving: 'Сохранение…',
+      releaseIPv4Lease: 'Освободить IPv4-аренду', releaseIPv4LeaseTitle: 'Запросить у dnsmasq освобождение этой IPv4 DHCP-аренды',
+      confirmReleaseIPv4Lease: 'Освободить DHCP-аренду для {ip} ({mac})? Устройство может сразу запросить новую аренду.',
+      confirmMarkAsNewAfterRelease: 'Также снова отметить это устройство как новое?',
+      couldNotMarkNewAfterRelease: 'Аренда освобождена, но не удалось отметить устройство как новое: {error}',
+      releasingIPv4Lease: 'Освобождение аренды…', releasedIPv4Lease: 'Запрос на освобождение DHCP отправлен в dnsmasq.',
+      releaseIPv4LeaseFailed: 'Не удалось освободить DHCP-аренду',
+      resetting: 'Сброс…', marking: 'Сохранение…',
+      detailsFor: 'Сведения об устройстве {device}',
+      oneLeaseSummary: '1 аренда · нажмите на строку для просмотра сведений',
+      manyLeasesSummary: 'Аренд: {count} · нажмите на строку для просмотра сведений',
+      filteredSummary: 'Показано {shown} из {total} аренд',
+      failedToLoadLeases: 'Не удалось загрузить аренды: {error}',
+      couldNotUpdateDevice: 'Не удалось обновить устройство: {error}',
+      confirmReset: 'Забыть все запомненные устройства? Устройства с корректными MAC-адресами снова получат метку НОВОЕ.',
+      couldNotReset: 'Не удалось сбросить список запомненных устройств: {error}',
+      noReservations: 'Не найдено резервирований DHCP с корректными MAC-адресами.',
+      confirmMarkReservations: 'Отметить устройства с резервированием DHCP ({count} шт.) как известные?',
+      markedReservations: 'Отмечено как известные устройств с резервированием DHCP: {count}.',
+      couldNotMarkReservations: 'Не удалось отметить обнаруженные резервирования DHCP как известные: {error}',
+      confirmMarkAllIPv4Reservations: 'Отметить все IPv4-резервирования с корректными MAC из файла DHCP hosts как известные? Включая устройства офлайн.',
+      markingAllIPv4Reservations: 'Сохранение всех IPv4-резервирований…',
+      noIPv4Reservations: 'В файле DHCP hosts не найдено IPv4-резервирований с корректными MAC-адресами.',
+      markedAllIPv4Reservations: 'Обработано IPv4-резервирований из файла DHCP hosts: {count}.',
+      couldNotMarkAllIPv4Reservations: 'Не удалось отметить настроенные IPv4-резервирования как известные: {error}',
+      httpError: 'HTTP {status}',
+      sortAscending: 'по возрастанию', sortDescending: 'по убыванию'
     }
   };
 
@@ -200,6 +261,7 @@
     const browserLanguage = String(navigator.language || 'en').toLowerCase();
     if (browserLanguage.startsWith('es')) return 'es';
     if (browserLanguage.startsWith('de')) return 'de';
+    if (browserLanguage.startsWith('ru')) return 'ru';
     return 'en';
   }
 
@@ -269,7 +331,7 @@
     setLanguage,
     applyStaticTranslations,
     get language() { return currentLanguage; },
-    get supportedLanguages() { return ['en', 'de', 'es']; }
+    get supportedLanguages() { return ['en', 'de', 'es', 'ru']; }
   };
 
   initialize();
