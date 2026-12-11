@@ -264,7 +264,7 @@ func importLegacyUISettings(db *sql.DB, path string) error {
 	if err = json.Unmarshal(data, &s); err != nil {
 		return fmt.Errorf("parse legacy UI settings %q: %w", path, err)
 	}
-	if s.Language != "de" && s.Language != "en" && s.Language != "es" {
+	if s.Language != "de" && s.Language != "en" && s.Language != "es" && s.Language != "ru" {
 		s.Language = "de"
 	}
 	if s.Visible == nil {
