@@ -10,6 +10,8 @@
 
   const dictionaries = {
     en: {
+      versionInstalled: 'Installed:', versionLatest: 'Latest:', versionLastCIRun: 'Last successful CI run:', versionStatusLoading: 'Loading status…',
+
       group: 'Group', dhcpEventsTitle: 'DHCP event log (last 100)', dhcpEventsTime: 'Time', dhcpEventsAction: 'Action', dhcpEventsIP: 'IP', dhcpEventsMAC: 'MAC', dhcpEventsHostname: 'Hostname', dhcpEventsLoading: 'Loading events…', dhcpEventsLoaded: '{count} events loaded.', dhcpEventsFailed: 'Could not load events: {error}', language: 'Language', selectLanguage: 'Select language',
       brandSubtitle: 'Dnsmasq Network Dashboard', brandDescription: 'DHCP leases · Device discovery · Manufacturers · Network status', systemTime: 'System time', systemLabel: 'System', systemDescription: 'Go · Web Dashboard', dnsmasqRunning: '● Running', dnsmasqVersion: 'Version {version}', dnsmasqMonitoring: 'Status monitored',
       summaryTotal: 'Total leases', summaryOnline: 'Online · web reachable', summaryPing: 'Ping reachable', summaryExpiring: 'Expires within 24 hours', summaryOffline: 'No response',
@@ -71,6 +73,8 @@
       sortAscending: 'ascending', sortDescending: 'descending'
     },
     de: {
+      versionInstalled: 'Installiert:', versionLatest: 'Aktuell:', versionLastCIRun: 'Letzter erfolgreicher CI-Lauf:', versionStatusLoading: 'Status wird geladen …',
+
       group: 'Gruppe', dhcpEventsTitle: 'DHCP-Ereignisprotokoll (letzte 100)', dhcpEventsTime: 'Zeit', dhcpEventsAction: 'Aktion', dhcpEventsIP: 'IP', dhcpEventsMAC: 'MAC', dhcpEventsHostname: 'Hostname', dhcpEventsLoading: 'Lade Ereignisse …', dhcpEventsLoaded: '{count} Ereignisse geladen.', dhcpEventsFailed: 'Ereignisse konnten nicht geladen werden: {error}', language: 'Sprache', selectLanguage: 'Sprache auswählen',
       brandSubtitle: 'Dnsmasq Network Dashboard', brandDescription: 'DHCP-Leases · Geräteerkennung · Hersteller · Netzwerkstatus', systemTime: 'Systemzeit', systemLabel: 'System', systemDescription: 'Go · Web-Dashboard', dnsmasqRunning: '● Läuft', dnsmasqVersion: 'Version {version}', dnsmasqMonitoring: 'Status wird überwacht',
       summaryTotal: 'Leases gesamt', summaryOnline: 'Online · Web erreichbar', summaryPing: 'Ping erreichbar', summaryExpiring: 'Läuft in 24 Stunden ab', summaryOffline: 'Keine Antwort',
@@ -131,6 +135,8 @@
       httpError: 'HTTP {status}',
       sortAscending: 'ascending', sortDescending: 'descending'    },
     es: {
+      versionInstalled: 'Instalada:', versionLatest: 'Última:', versionLastCIRun: 'Última ejecución de CI correcta:', versionStatusLoading: 'Cargando estado…',
+
       allGroups: 'Todos los grupos', selectedCount: '{count} seleccionados', group: 'Grupo', dhcpEventsTitle: 'Registro de eventos DHCP (últimos 100)', dhcpEventsTime: 'Hora', dhcpEventsAction: 'Acción', dhcpEventsIP: 'IP', dhcpEventsMAC: 'MAC', dhcpEventsHostname: 'Nombre del host', dhcpEventsLoading: 'Cargando eventos…', dhcpEventsLoaded: '{count} eventos cargados.', dhcpEventsFailed: 'No se pudieron cargar los eventos: {error}', language: 'Idioma', selectLanguage: 'Seleccionar idioma',
       brandSubtitle: 'Panel de red Dnsmasq', brandDescription: 'Concesiones DHCP · Dispositivos · Fabricantes · Estado de red', systemTime: 'Hora del sistema', systemLabel: 'Sistema', systemDescription: 'Go · Panel web', dnsmasqRunning: '● En ejecución', dnsmasqVersion: 'Versión {version}', dnsmasqMonitoring: 'Estado supervisado',
       summaryTotal: 'Concesiones totales', summaryOnline: 'En línea · web accesible', summaryPing: 'Ping accesible', summaryExpiring: 'Caduca en 24 horas', summaryOffline: 'Sin respuesta',
@@ -195,6 +201,8 @@
       sortAscending: 'ascendente', sortDescending: 'descendente'
     },
     ru: {
+      versionInstalled: 'Установлена:', versionLatest: 'Последняя:', versionLastCIRun: 'Последний успешный запуск CI:', versionStatusLoading: 'Загрузка статуса…',
+
       group: 'Группа', dhcpEventsTitle: 'Журнал событий DHCP (последние 100)', dhcpEventsTime: 'Время', dhcpEventsAction: 'Действие', dhcpEventsIP: 'IP', dhcpEventsMAC: 'MAC', dhcpEventsHostname: 'Имя хоста', dhcpEventsLoading: 'Загрузка событий…', dhcpEventsLoaded: 'Загружено событий: {count}.', dhcpEventsFailed: 'Не удалось загрузить события: {error}', language: 'Язык', selectLanguage: 'Выбрать язык',
       brandSubtitle: 'Панель управления сетью Dnsmasq', brandDescription: 'Аренды DHCP · Обнаружение устройств · Производители · Статус сети', systemTime: 'Системное время', systemLabel: 'Система', systemDescription: 'Go · Веб-панель', dnsmasqRunning: '● Работает', dnsmasqVersion: 'Версия {version}', dnsmasqMonitoring: 'Статус отслеживается',
       summaryTotal: 'Всего аренд', summaryOnline: 'В сети · веб доступен', summaryPing: 'Доступен по Ping', summaryExpiring: 'Истекает в течение 24 часов', summaryOffline: 'Нет ответа',
