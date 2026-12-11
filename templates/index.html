@@ -452,7 +452,7 @@ tbody tr:hover { background:color-mix(in srgb,var(--accent) 10%,var(--surface))!
   <section id="status-panel" aria-label="Anwendungsstatus">
     <div id="status" role="status" aria-live="polite" data-i18n="loading">Loading…</div>
     <div id="refresh-meta" aria-live="polite"><span id="last-updated"></span><span id="refresh-state"></span></div>
-    <footer><span id="version-status"><a href="{{.RepoURL}}" target="_blank" rel="noopener noreferrer">GitHub</a> · Installiert: v{{.Version}} · Status wird geladen …</span></footer>
+    <footer><span id="version-status"><a href="{{.RepoURL}}" target="_blank" rel="noopener noreferrer">GitHub</a> · <span data-i18n="versionInstalled">Installed:</span> v{{.Version}} · <span data-i18n="versionStatusLoading">Loading status…</span></span></footer>
   </section>
 
   <!-- Modal: app.js befüllt #detail-content mit den gewählten Gerätedetails. -->
