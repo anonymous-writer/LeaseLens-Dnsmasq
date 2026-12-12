@@ -111,4 +111,6 @@ The API does not provide authentication. Keep the application on a trusted netwo
 - [Docker Hub – LeaseLens-Dnsmasq](https://hub.docker.com/r/1968michael1968/leaselens-dnsmasq)
 - [GitHub Container Registry (GHCR)](https://github.com/anonymous-writer/leaselens-dnsmasq/pkgs/container/leaselens-dnsmasq)
 
-**License:** MIT
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/anonymous-writer/LeaseLens-Dnsmasq/blob/main/LICENSE) file for details.
