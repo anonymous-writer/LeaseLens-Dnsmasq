@@ -33,7 +33,7 @@ func (s *uiSettingsStore) read() (UISettings, error) {
 		}
 		return out, fmt.Errorf("read UI settings: %w", err)
 	}
-	if lang == "de" || lang == "en" || lang == "es" {
+	if lang == "de" || lang == "en" || lang == "es" || lang == "ru" {
 		out.Language = lang
 	}
 	if err := json.Unmarshal([]byte(raw), &out.Visible); err != nil {
@@ -70,7 +70,7 @@ func (s *uiSettingsStore) handler() http.HandlerFunc {
 				http.Error(w, "invalid settings", http.StatusBadRequest)
 				return
 			}
-			if settings.Language != "de" && settings.Language != "en" && settings.Language != "es" {
+			if settings.Language != "de" && settings.Language != "en" && settings.Language != "es" && settings.Language != "ru" {
 				http.Error(w, "unsupported language", http.StatusBadRequest)
 				return
 			}
