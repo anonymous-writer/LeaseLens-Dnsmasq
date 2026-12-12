@@ -2,7 +2,20 @@
 
 **A lightweight network dashboard for dnsmasq DHCP leases, written in Go.**
 
-LeaseLens provides a web-based overview of your network devices and DHCP leases. It helps you identify devices, monitor their availability and manage known devices from one central interface.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anonymous-writer/LeaseLens-Dnsmasq/main/docs/LeaseLens-Statusicons/LeaseLens-Dnsmasq%20Network%20Dashboard.png" alt="LeaseLens-Dnsmasq Network Dashboard" width="65%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/anonymous-writer/LeaseLens-Dnsmasq">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?logo=github" alt="GitHub Repository">
+  </a>
+  <a href="https://hub.docker.com/r/1968michael1968/leaselens-dnsmasq">
+    <img src="https://img.shields.io/badge/Docker%20Hub-Image-2496ED?logo=docker&logoColor=white" alt="Docker Hub">
+  </a>
+</p>
+
+LeaseLens provides a web-based overview of your network devices and DHCP leases. Identify devices, monitor their availability and manage known devices from one central interface.
 
 ## Features
 
@@ -17,6 +30,20 @@ LeaseLens provides a web-based overview of your network devices and DHCP leases.
 - **Persistent settings:** Stores dashboard preferences and device information.
 - **Multilingual interface:** English, German, Spanish and Russian.
 - **Dark and light themes:** Responsive interface for desktop and mobile.
+
+## Screenshots
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anonymous-writer/leaselens-dnsmasq/main/docs/screenshot1.png" alt="LeaseLens dashboard" width="85%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anonymous-writer/leaselens-dnsmasq/main/docs/screenshot2.png" alt="LeaseLens device overview" width="85%">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anonymous-writer/leaselens-dnsmasq/main/docs/screenshot3.png" alt="LeaseLens device details" width="85%">
+</p>
 
 ## Quick Start
 
@@ -48,8 +75,6 @@ By default, LeaseLens reads:
 
 Persistent application data is stored in `/data`.
 
-Useful environment variables:
-
 | Variable | Description |
 |---|---|
 | `PORT` | Web server port |
@@ -79,11 +104,11 @@ LeaseLens runs as a non-root user inside the container.
 
 The API does not provide authentication. Keep the application on a trusted network and do not expose it directly to the public internet.
 
-## Links
+## Project Links
 
-- [GitHub Repository](https://github.com/anonymous-writer/LeaseLens-Dnsmasq)
+- [GitHub Repository & Documentation](https://github.com/anonymous-writer/LeaseLens-Dnsmasq)
 - [GitHub Releases](https://github.com/anonymous-writer/LeaseLens-Dnsmasq/releases)
-- [Docker Hub](https://hub.docker.com/r/1968michael1968/leaselens-dnsmasq)
-- [GitHub Container Registry](https://github.com/anonymous-writer/leaselens-dnsmasq/pkgs/container/leaselens-dnsmasq)
+- [Docker Hub – LeaseLens-Dnsmasq](https://hub.docker.com/r/1968michael1968/leaselens-dnsmasq)
+- [GitHub Container Registry (GHCR)](https://github.com/anonymous-writer/leaselens-dnsmasq/pkgs/container/leaselens-dnsmasq)
 
 **License:** MIT
